@@ -6,13 +6,16 @@ Feature: User orders
     | Accept        | application/json  |
     | Content-Type  | application/json  |
 
-  Scenario: Create two users
+  Scenario: Create two users who have no orders yet
     And I set http body to {"id":"uo-user-8001","firstName":"Wanda","lastName":"Maximoff","age":30}
     When I POST /users
     Then http response code should be 201
     And I set http body to {"id":"uo-user-8002","firstName":"Pietro","lastName":"Maximoff","age":30}
     When I POST /users
     Then http response code should be 201
+    When I GET /users/uo-user-8001/orders
+    Then http response code should be 200
+    And http response body is typed as array using path $ with length 0
 
   Scenario: Create two orders for the first user and one for the second
     And I set http body to {"id":"uo-order-8101","product":"Chaos Crystal","quantity":1,"price":10.0,"status":"PENDING","userId":"uo-user-8001"}
