@@ -12,6 +12,8 @@ public class Order {
 
     private String status;
 
+    private String userId;
+
     public String getId() {
         return id;
     }
@@ -50,5 +52,13 @@ public class Order {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 }

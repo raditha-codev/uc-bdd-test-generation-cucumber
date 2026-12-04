@@ -30,6 +30,14 @@ public final class OrderController {
         return ResponseEntity.ok(order);
     }
 
+    @GetMapping("/users/{id}/orders")
+    public ResponseEntity<List<Order>> getByUser(@PathVariable("id") String userId) {
+        if (!orderService.userExists(userId)) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(orderService.findByUserId(userId));
+    }
+
     @PostMapping("/orders")
     public ResponseEntity<Order> create(@RequestBody Order order) {
         Order created = orderService.create(order);

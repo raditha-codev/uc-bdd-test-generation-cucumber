@@ -1,9 +1,11 @@
 package fr.redfroggy.bdd.restapi.order;
 
+import fr.redfroggy.bdd.restapi.user.UserController;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.stream.Collectors;
 
 @Service
 public class OrderService {
@@ -24,8 +26,20 @@ public class OrderService {
         if (order == null || order.getId() == null || order.getId().trim().isEmpty() || findById(order.getId()) != null) {
             return null;
         }
+        if (order.getUserId() != null && !userExists(order.getUserId())) {
+            return null;
+        }
         orders.add(order);
         return order;
+    }
+
+    public List<Order> findByUserId(String userId) {
+        return orders.stream().filter(o -> userId.equals(o.getUserId()))
+                .collect(Collectors.toList());
+    }
+
+    public boolean userExists(String userId) {
+        return UserController.users.stream().anyMatch(u -> userId.equals(u.getId()));
     }
 
     public Order updateStatus(String id, String status) {
